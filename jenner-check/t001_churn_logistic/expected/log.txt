@@ -1,0 +1,346 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data check;
+4          infile datalines dlm="," dsd flowover firstobs=2;
+5          input
+6          Churn	$
+7          AccountWeeks	$
+8          ContractRenewal	$
+9          DataPlan	$
+10         DataUsage	$
+11         CustServCalls	$
+12         DayMins	$
+13         DayCalls	$
+14         MonthlyCharge	$
+15         OverageFee	$
+16         RoamMins	$
+17         ;
+18         datalines;
+110        ;
+111        run;
+
+NOTE: The data set WORK.CHECK has 90 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112        data final;
+113        set check;
+114        AccountWeeks_num=	input(AccountWeeks	,best12.);
+115        ContractRenewal_num	=input(ContractRenewal	,best12.);
+116        DataPlan_num	=input(DataPlan	,best12.);
+117        DataUsage_num=	input(DataUsage	,best12.);
+118        CustServCalls_num	=input(CustServCalls	,best12.);
+119        DayMins_num=	input(DayMins	,best12.);
+120        DayCalls_num=	input(DayCalls	,best12.);
+121        MonthlyCharge_num	=input(MonthlyCharge	,best12.);
+122        OverageFee_num	=input(OverageFee	,best12.);
+123        RoamMins_num	=input(RoamMins	,best12.);
+124        Drop
+125        AccountWeeks
+126        ContractRenewal
+127        DataPlan
+128        DataUsage
+129        CustServCalls
+130        DayMins
+131        DayCalls
+132        MonthlyCharge
+133        OverageFee
+134        RoamMins
+135        ;
+136        run;
+
+NOTE: There were 90 observations read from the data set WORK.CHECK.
+NOTE: The data set WORK.FINAL has 90 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+137        proc contents data =final;
+138        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139        proc freq data=final;
+140        table Churn;
+141        run;
+NOTE: There were 90 observations read from the data set WORK.FINAL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+142        PROC MEANS DATA=FINAL;
+143        RUN;
+NOTE: There were 90 observations read from the data set WORK.FINAL.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144        PROC SURVEYSELECT DATA=FINAL METHOD=SRS SAMPRATE=0.6 OUT=TRAIN;
+145        RUN;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146
+147        Data validation;
+148        merge final(in=a) train(in=b);
+149        if a and not b;
+150        run;
+
+NOTE: There were 90 observations read from the data set WORK.FINAL.
+NOTE: There were 54 observations read from the data set WORK.TRAIN.
+NOTE: The data set WORK.VALIDATION has 36 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+151
+152        /*to check churn rate across train and validation datasets*/
+153        proc freq data=train;
+154        table churn;
+155        run;
+NOTE: There were 54 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156
+157        proc freq data=validation;
+158        table churn;
+159        run;
+NOTE: There were 36 observations read from the data set WORK.VALIDATION.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160
+161
+162        /*plain vanila model*/
+163        proc logistic data=train;
+164        model churn= AccountWeeks_num
+165        ContractRenewal_num
+166        DataPlan_num
+167        DataUsage_num
+168        CustServCalls_num
+169        DayMins_num
+170        DayCalls_num
+171        MonthlyCharge_num
+172        OverageFee_num
+173        RoamMins_num;
+174        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175
+176
+177
+178        /*step wise model*/
+179        proc logistic data=train outmodel=outmod desc;
+180        model churn= AccountWeeks_num
+181        ContractRenewal_num
+182        DataPlan_num
+183        DataUsage_num
+184        CustServCalls_num
+185        DayMins_num
+186        DayCalls_num
+187        MonthlyCharge_num
+188        OverageFee_num
+189        RoamMins_num/ selection= stepwise;
+190        output out=outreg p=predicted;
+191        run;
+NOTE: The data set WORK.OUTREG has 54 observations and 13 variables.
+NOTE: The data set WORK.OUTMOD has 61 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+192
+193
+194
+195        proc logistic inmodel=outmod;
+196        score data=validation out=validation_scored;
+197        run;
+NOTE: The data set WORK.VALIDATION_SCORED has 36 observations and 15 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=outmod without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+198
+199
+200
+201
+202        proc freq data=validation_scored;
+203        table churn*P_1/ noprint measures;
+204        run;
+NOTE: There were 36 observations read from the data set WORK.VALIDATION_SCORED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+205
+206        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+207        proc univariate data=outreg;
+208        var predicted;
+209        run;
+NOTE: There were 54 observations read from the data set WORK.OUTREG.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+210
+211
+212
+213        proc means data=outreg n;
+214        where predicted>=0.5;
+215        run;
+NOTE: There were 29 observations read from the data set WORK.OUTREG.
+      WHERE predicted>=0.5;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+216        Data outreg_final;
+217        set outreg;
+218        if predicted >=0.5 then churn_pred=1;
+219        else churn_pred=0;
+220        run;
+
+NOTE: There were 54 observations read from the data set WORK.OUTREG.
+NOTE: The data set WORK.OUTREG_FINAL has 54 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+221
+222        /* confusion  matrix*/
+223        proc freq data=outreg_final;
+224        table churn_pred*churn;
+225        run;
+NOTE: There were 54 observations read from the data set WORK.OUTREG_FINAL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+226
+227
+228
+229        proc sort data=outreg_final;
+230        by predicted;
+231        run;
+NOTE: There were 54 observations read from the data set WORK.OUTREG_FINAL.
+NOTE: The data set WORK.OUTREG_FINAL has 54 observations and 14 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+232
+233        data bin;
+234        do i=1 to 10;
+235            do j= 1 to 200;
+236            output;
+237         end;
+238         end;
+239         drop j;
+240         run;
+
+NOTE: The data set WORK.BIN has 1000 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+241
+242        proc print data=outreg_final;
+243        run;
+
+NOTE: There were 54 observations read from the data set WORK.OUTREG_FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244
+245
+246
+247
+248
+249
+250        data outreg_final;
+251        set outreg_final;
+252        churn1=input(churn,best12.);
+253        drop churn_num;
+254        run;
+WARNING: The variable churn_num in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 54 observations read from the data set WORK.OUTREG_FINAL.
+NOTE: The data set WORK.OUTREG_FINAL has 54 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+255
+256
+257
+258
+259        data binning;
+260        merge outreg_final bin;
+261        run;
+
+NOTE: There were 54 observations read from the data set WORK.OUTREG_FINAL.
+NOTE: There were 100 observations read from the data set WORK.BIN.
+NOTE: The data set WORK.BINNING has 100 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+262
+263        proc sql;
+264        create table summary as
+265        select i as binned, sum(churn1=1) as churns
+266        from binning
+267        group by i;
+NOTE: Table WORK.SUMMARY created, with 1 rows and 2 columns.
+268        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+269
+270
+271
+272        proc print data=summary;
+273        run;
+
+NOTE: There were 1 observations read from the data set WORK.SUMMARY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

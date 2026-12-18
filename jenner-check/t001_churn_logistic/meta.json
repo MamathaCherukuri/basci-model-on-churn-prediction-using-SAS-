@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_churn_logistic",
+  "source_file": "churn_pred.sas",
+  "source_blob_sha": "067e6330cc110fa3193714fad462da67a5719470",
+  "source_commit": "48e5d75ec3d059f7305527939a036482d6863b3e",
+  "notes": "Churn logistic-regression pipeline (train/validation split, stepwise PROC LOGISTIC, scoring, confusion matrix, decile binning). Data read from the Kaggle CSV is replaced by 90 inline datalines rows with the same columns; PROC PRINT/EXPORT steps that depend on the local drive are omitted; all analysis steps unchanged."
+}
