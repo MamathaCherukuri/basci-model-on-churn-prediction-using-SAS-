@@ -1,0 +1,592 @@
+                                                   The Jenner System               07:48 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.FINAL             Observations          90
+                          Member Type          DATA                   Variables             11
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 07:48:15    Observation Length    88
+                          Last Modified        12/18/2026 07:48:15    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    92
+Filename            /tmp/work/r_d189ef5d7df543aa8c51e46c7f611a16/work/5f597361-6bef-47cc-9b1e-a514ba39c247/final.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548025
+Access Permission   rw-r--r--
+File Size (bytes)   10165
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable               Type    Len
+
+                                         2    AccountWeeks_num       Num       8
+                                         1    Churn                  Char      8
+                                         3    ContractRenewal_num    Num       8
+                                         6    CustServCalls_num      Num       8
+                                         4    DataPlan_num           Num       8
+                                         5    DataUsage_num          Num       8
+                                         8    DayCalls_num           Num       8
+                                         7    DayMins_num            Num       8
+                                         9    MonthlyCharge_num      Num       8
+                                        10    OverageFee_num         Num       8
+                                        11    RoamMins_num           Num       8
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               Churn    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               0              45       50.00            45        50.00
+                               1              45       50.00            90       100.00
+                                                   The Jenner System               07:48 Friday, December 18, 2026     3
+
+                                                  The MEANS Procedure
+
+               Variable                N            Mean         Std Dev         Minimum         Maximum
+               -----------------------------------------------------------------------------------------
+               AccountWeeks_num       90     109.3222222      51.1867758      22.0000000     200.0000000
+               ContractRenewal_num    90       0.8000000       0.4022409       0.0000000       1.0000000
+               DataPlan_num           90       0.4666667       0.5016826       0.0000000       1.0000000
+               DataUsage_num          90       0.5808889       0.9024407       0.0000000       3.2900000
+               CustServCalls_num      90       3.0444444       1.9424941       0.0000000       6.0000000
+               DayMins_num            90     216.2500000      66.5093780      84.2000000     316.8000000
+               DayCalls_num           90      98.7777778      22.3846746      60.0000000     138.0000000
+               MonthlyCharge_num      90      65.4311111      11.6077042      41.7000000      99.2000000
+               OverageFee_num         90      10.8034444       3.9646478       5.0100000      17.9800000
+               RoamMins_num           90       9.6633333       5.3057834       0.3000000      17.9000000
+               -----------------------------------------------------------------------------------------
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026     4
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                            Input Data Set         FINAL   
+                                            Random Number Seed     20200102
+                                            Sampling Rate          0.6     
+                                            Selection Probability  0.6     
+                                            Sampling Weight        1.666667
+                                            Output Data Set        TRAIN   
+                                                   The Jenner System               07:48 Friday, December 18, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               Churn    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               0              26       48.15            26        48.15
+                               1              28       51.85            54       100.00
+                                                   The Jenner System               07:48 Friday, December 18, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               Churn    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               0              17       47.22            17        47.22
+                               1              19       52.78            36       100.00
+                                                   The Jenner System               07:48 Friday, December 18, 2026     7
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          Churn           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        54
+                                         Number of Observations Used        54
+
+                                                    Response Profile            
+                                            Probability modeled is Churn='0'    
+
+                                        Ordered Value  Churn     Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      26
+                                                    2  1                      28
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.786                    41.457
+                                  SC                 78.775                    63.335
+                                  -2 Log L           74.786                    19.457
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     55.3293        10      <.0001
+                                   Score                30.9413        10      0.0006
+                                   Wald                  8.8588        10      0.5456
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  -------------------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1   23.1462         10.1596           5.1905      0.0227
+                  AccountWeeks_num            1    0.0487          0.0220           4.9102      0.0267
+                  ContractRenewal_num         1    7.4364          3.3584           4.9031      0.0268
+                  DataPlan_num                1    7.6429          4.0076           3.6370      0.0565
+                  DataUsage_num               1   -1.3746          1.4772           0.8659      0.3521
+                  CustServCalls_num           1   -1.9688          0.7333           7.2077      0.0073
+                  DayMins_num                 1   -0.0833          0.0305           7.4656      0.0063
+                  DayCalls_num                1    0.0111          0.0282           0.1564      0.6925
+                  MonthlyCharge_num           1   -0.2622          0.1584           2.7414      0.0978
+                  OverageFee_num              1    0.1476          0.1918           0.5922      0.4416
+                  RoamMins_num                1    0.0192          0.1213           0.0250      0.8743
+
+                                                 Odds Ratio Estimates                      
+
+                                                                 95% Wald Confidence Limits
+                            Effect               Point Estimate                            
+                            -------------------  --------------  ------------  ------------
+                            AccountWeeks_num              1.050         1.006         1.096
+                            ContractRenewal_num        >999.999         2.349      >999.999
+                            DataPlan_num               >999.999         0.809      >999.999
+                            DataUsage_num                 0.253         0.014         4.575
+                            CustServCalls_num             0.140         0.033         0.588
+                            DayMins_num                   0.920         0.867         0.977
+                            DayCalls_num                  1.011         0.957         1.069
+                            MonthlyCharge_num             0.769         0.564         1.049
+                            OverageFee_num                1.159         0.796         1.688
+                            RoamMins_num                  1.019         0.804         1.293
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      98.1  Somers' D     0.962
+                             Percent Discordant       1.9  Gamma         0.962
+                             Percent Tied             0.0  Tau-a         0.489
+                             Pairs                    728  c             0.981
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026     8
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          Churn           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        54
+                                         Number of Observations Used        54
+
+                                                    Response Profile            
+                                            Probability modeled is Churn='1'    
+
+                                        Ordered Value  Churn     Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      28
+                                                    2  0                      26
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 74.786
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               30.9413        10      0.0006
+
+                                          Step 1. Effect DayMins_num entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.786                    60.386
+                                  SC                 78.775                    64.364
+                                  -2 Log L           74.786                    56.386
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     18.4002         1      <.0001
+                                   Score                16.1394         1      <.0001
+                                   Wald                 12.0924         1      0.0005
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               23.9174         9      0.0044
+
+                                       Step 2. Effect CustServCalls_num entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.786                    47.912
+                                  SC                 78.775                    53.879
+                                  -2 Log L           74.786                    41.912
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     32.8733         2      <.0001
+                                   Score                24.4335         2      <.0001
+                                   Wald                 13.5283         2      0.0012
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               14.6910         8      0.0654
+
+                                      Step 3. Effect ContractRenewal_num entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.786                    41.508
+                                  SC                 78.775                    49.464
+                                  -2 Log L           74.786                    33.508
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     41.2778         3      <.0001
+                                   Score                28.1088         3      <.0001
+                                   Wald                 10.6810         3      0.0136
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                9.8259         7      0.1987
+
+                                        Step 4. Effect AccountWeeks_num entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                76.786                    37.410
+                                  SC                 78.775                    47.355
+                                  -2 Log L           74.786                    27.410
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     47.3758         4      <.0001
+                                   Score                29.5519         4      <.0001
+                                   Wald                 10.6431         4      0.0309
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                6.0805         6      0.4142
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                             Summary of Stepwise Selection                                       
+
+                           Effect
+          Step  Entered              Removed         DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+      --------  -------------------  --------  --------  ---------  ----------------  ---------------  ----------
+             1  DayMins_num                           1          1           16.1394                       <.0001
+             2  CustServCalls_num                     1          2           12.6884                       0.0004
+             3  ContractRenewal_num                   1          3            7.2333                       0.0072
+             4  AccountWeeks_num                      1          4            5.9033                       0.0151
+
+                                                  Variables Selected 
+
+                                                  Variable           
+                                                  -------------------
+                                                  DayMins_num        
+                                                  CustServCalls_num  
+                                                  ContractRenewal_num
+                                                  AccountWeeks_num   
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  -------------------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1  -10.2489          3.8270           7.1721      0.0074
+                  AccountWeeks_num            1   -0.0288          0.0137           4.4146      0.0356
+                  ContractRenewal_num         1   -3.5447          1.5404           5.2952      0.0214
+                  CustServCalls_num           1    1.3365          0.4556           8.6071      0.0033
+                  DayMins_num                 1    0.0580          0.0186           9.7590      0.0018
+
+                                                 Odds Ratio Estimates                      
+
+                                                                 95% Wald Confidence Limits
+                            Effect               Point Estimate                            
+                            -------------------  --------------  ------------  ------------
+                            AccountWeeks_num              0.972         0.946         0.998
+                            ContractRenewal_num           0.029         0.001         0.591
+                            CustServCalls_num             3.806         1.558         9.294
+                            DayMins_num                   1.060         1.022         1.099
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      96.6  Somers' D     0.931
+                             Percent Discordant       3.4  Gamma         0.931
+                             Percent Tied             0.0  Tau-a         0.474
+                             Pairs                    728  c             0.966
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026     9
+
+                                                   The FREQ Procedure
+
+                                          Statistics for Table of Churn by P_1
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9195    0.0565
+                                 Kendall's Tau-b                       0.6584    0.0409
+                                 Stuart's Tau-c                        0.9167    0.0588
+                                 Somers' D C|R                         0.9195    0.0565
+                                 Somers' D R|C                         0.4714    0.0302
+                                 Pearson Correlation                   0.8220    0.0608
+                                 Spearman Correlation                  0.7954    0.0494
+                                 Lambda Asymmetric C|R                 0.0286    0.0282
+                                 Lambda Asymmetric R|C                 1.0000    0.0000
+                                 Lambda Symmetric                      0.3462    0.0409
+                                 Uncertainty Coefficient C|R           0.1930    0.0026
+                                 Uncertainty Coefficient R|C           1.0000    0.0000
+                                 Uncertainty Coefficient Symmetric     0.3235    0.0036
+
+                                                    Sample Size = 36
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026    10
+
+                                                The UNIVARIATE Procedure
+                                     Variable:  predicted  (Predicted Probability)
+
+                                                        Moments
+
+                            N                          54    Sum Weights                 54
+                            Mean               0.51851781    Sum Observations    27.9999615
+                            Std Deviation      0.41586947    Variance            0.17294741
+                            Skewness           -0.0713428    Kurtosis            -1.7716966
+                            Uncorrected SS     23.6846915    Corrected SS        9.16621288
+                            Coeff Variation    80.2035073    Std Error Mean      0.05659267
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.518518     Std Deviation            0.41587
+                                 Median   0.590696     Variance                 0.17295
+                                 Mode      .           Range                    0.99999
+                                                       Interquartile Range      0.90550
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  9.162279    Pr > |t|    <.0001
+                                    Sign           M        27    Pr >= |M|   <.0001
+                                    Signed Rank    S     742.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                              Level              Quantile
+
+                                              100% Max       0.9999990808
+                                              99%            0.9999990808
+                                              95%            0.9995322750
+                                              90%            0.9986647238
+                                              75% Q3         0.9584028614
+                                              50% Median     0.5906960341
+                                              25% Q1         0.0529010109
+                                              10%            0.0007562077
+                                              5%             0.0000353834
+                                              1%             0.0000121489
+                                              0% Min         0.0000121489
+
+
+                                                  Extreme Observations
+ 
+                                    --------Lowest--------        ------Highest-----
+ 
+                                            Value      Obs            Value      Obs
+
+                                     0.0000121489       22         0.999070       40
+                                     0.0000197852       47         0.999117       16
+                                     0.0000353834       48         0.999532       30
+                                     0.0002530427       27         0.999702       17
+                                     0.0003046734       12         0.999999       32
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026    11
+
+                                                  The MEANS Procedure
+
+                                   Variable               Label                     N
+                                   --------------------------------------------------
+                                   AccountWeeks_num                                29
+                                   ContractRenewal_num                             29
+                                   DataPlan_num                                    29
+                                   DataUsage_num                                   29
+                                   CustServCalls_num                               29
+                                   DayMins_num                                     29
+                                   DayCalls_num                                    29
+                                   MonthlyCharge_num                               29
+                                   OverageFee_num                                  29
+                                   RoamMins_num                                    29
+                                   predicted              Predicted Probability    29
+                                   --------------------------------------------------
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026    12
+
+                                                   The FREQ Procedure
+
+                                              Table of churn_pred by Churn
+
+                                          churn_pred     Churn
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |0       |1       |  Total
+                                          ---------+--------+--------+
+                                                 0 |     24 |      1 |     25
+                                                   |  44.44 |   1.85 |  46.30
+                                                   |  96.00 |   4.00 |
+                                                   |  92.31 |   3.57 |
+                                          ---------+--------+--------+
+                                                 1 |      2 |     27 |     29
+                                                   |   3.70 |  50.00 |  53.70
+                                                   |   6.90 |  93.10 |
+                                                   |   7.69 |  96.43 |
+                                          ---------+--------+--------+
+                                          Total          26       28       54
+                                                      48.15    51.85   100.00
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026    13
+
+                            C
+                            o
+                            n                 C                      M
+                      A     t                 u                      o
+                      c     r                 s                      n
+                      c     a                 t                      t       O
+                      o     c           D     S                      h       v
+                      u     t    D      a     e              D       l       e        R
+                      n     R    a      t     r      D       a       y       r        o
+                      t     e    t      a     v      a       y       C       a        a                     c
+                      W     n    a      U     C      y       C       h       g        m                p    h
+                      e     e    P      s     a      M       a       a       e        M                r    u
+                      e     w    l      a     l      i       l       r       F        i     _          e    r
+                      k     a    a      g     l      n       l       g       e        n     L          d    n
+                C     s     l    n      e     s      s       s       e       e        s     E          i    _
+                h     _     _    _      _     _      _       _       _       _        _     V          c    p
+           O    u     n     n    n      n     n      n       n       n       n        n     E          t    r
+           b    r     u     u    u      u     u      u       u       u       u        u     L          e    e
+           s    n     m     m    m      m     m      m       m       m       m        m     _          d    d
+
+           1    0    196    1    0    0.00    2     93.8     83    50.0     5.94    16.9    1    0.00001    0
+           2    0    192    0    1    1.74    0     85.2    113    49.2     7.96     7.6    1    0.00002    0
+           3    0    194    1    0    0.00    3     88.2    110    43.8    15.36    13.3    1    0.00004    0
+           4    0    182    1    0    0.00    1    162.2     77    56.3     9.52     1.0    1    0.00025    0
+           5    0    182    1    1    1.76    1    165.4     88    70.7    15.25    13.6    1    0.00030    0
+           6    0     45    1    0    0.00    2     90.1    124    50.3     5.36    16.1    1    0.00076    0
+           7    0    137    1    1    1.18    1    165.6    116    70.0    10.00     9.3    1    0.00112    0
+           8    1    155    1    0    0.00    0    220.5     79    68.5    14.31    15.8    1    0.00425    0
+           9    0     91    1    1    0.01    3    120.6     70    50.9    17.42     2.2    1    0.00448    0
+          10    0    187    0    1    0.90    2    147.6     93    59.4     8.10     8.7    1    0.01223    0
+          11    0    197    1    0    0.00    0    259.9     80    68.9     7.67    17.1    1    0.01238    0
+          12    0     35    0    1    1.93    0    137.8    132    56.5     7.90    11.3    1    0.03703    0
+          13    0    175    1    1    0.22    0    272.8    103    67.5     9.35    17.2    1    0.04755    0
+          14    0     85    1    0    0.00    0    230.1    115    57.1     6.10    15.1    1    0.05290    0
+          15    0    120    1    0    0.00    5    139.4    123    46.0    10.84     9.9    1    0.07767    0
+          16    0    134    1    0    0.00    5    150.3     60    51.6    17.50    17.5    1    0.09580    0
+          17    0     36    1    0    0.00    4    127.4     64    54.8    12.08     2.9    1    0.11013    0
+          18    0    135    1    1    2.42    2    227.0    125    78.1    11.21    16.9    1    0.13810    0
+          19    0    147    1    0    0.00    5    167.6    122    56.6     7.07    17.1    1    0.16592    0
+          20    0    176    1    0    0.00    3    229.8     60    65.0    13.49    14.4    1    0.18059    0
+          21    0     22    1    1    0.43    0    226.0    103    79.6    10.43    16.5    1    0.21257    0
+          22    0     24    1    0    0.00    2    187.0     92    49.6     5.24     9.1    1    0.27734    0
+          23    0    134    1    1    1.20    4    198.8     96    71.1     5.95     9.2    1    0.31730    0
+          24    0    154    1    0    0.00    0    303.6    119    61.2    13.64     6.8    1    0.35318    0
+          25    0    186    1    1    0.37    1    304.3    115    78.7    12.10    16.0    1    0.46279    0
+          26    1    110    1    1    3.29    2    252.0     81    86.9    11.42     3.9    1    0.58407    1
+          27    1    139    1    0    0.00    5    197.5    119    68.9    17.91     9.9    1    0.58684    1
+          28    0    122    0    1    1.69    3    174.6     67    60.7    17.80     7.9    1    0.59455    1
+          29    1    147    0    0    0.00    1    234.4    130    58.9    16.78    17.9    1    0.61328    1
+          30    1    154    1    1    0.32    1    300.0     93    85.4     6.72    14.8    1    0.62772    1
+          31    0    162    1    1    0.27    1    304.0    133    81.5    15.64     6.1    1    0.62816    1
+          32    1    113    1    0    0.00    3    236.2    134    55.1    11.60     0.7    1    0.66208    1
+          33    1     64    0    1    0.85    1    211.5    103    69.3     9.15     6.6    1    0.82070    1
+          34    1    112    1    1    3.23    5    207.6     98    73.1     7.34    14.0    1    0.84740    1
+          35    1     68    1    0    0.00    4    217.1    107    54.1    14.26    10.2    1    0.89987    1
+          36    1     78    1    0    0.00    6    176.2     85    60.6     9.62     0.5    1    0.90088    1
+          37    1     97    0    0    0.00    0    272.6     79    72.4     9.26     5.8    1    0.94164    1
+          38    1     82    1    1    1.86    6    188.3    122    64.7    10.94     1.3    1    0.94236    1
+          39    1     56    1    1    1.01    0    314.3    129    69.4     9.01    14.7    1    0.94464    1
+          40    1    194    1    0    0.00    6    244.8     89    56.6     5.54    11.5    1    0.94530    1
+          41    1    165    1    1    1.07    5    258.4     77    61.5     5.79     4.8    1    0.95840    1
+          42    1     65    1    0    0.00    3    267.8    115    76.5     9.32    14.4    1    0.97993    1
+          43    1     48    1    0    0.00    4    250.3     80    61.6     7.35    16.8    1    0.99097    1
+          44    1    141    0    1    0.11    2    283.7    135    71.2     5.95    16.7    1    0.99209    1
+          45    1     90    1    1    1.11    5    252.0     98    60.8    14.82    16.5    1    0.99279    1
+          46    1     58    0    1    0.78    1    267.9    126    85.0     6.42    14.9    1    0.99309    1
+          47    1     84    1    0    0.00    5    256.8     69    76.8     8.05    13.6    1    0.99539    1
+          48    1    165    0    0    0.00    4    266.4     64    72.8     8.95     2.3    1    0.99701    1
+          49    1     69    1    0    0.00    3    316.8     87    62.4     7.77     9.0    1    0.99866    1
+          50    1    181    1    1    3.09    6    309.5    111    99.2    17.23     9.9    1    0.99907    1
+          51    1     60    0    1    0.30    3    258.4     81    82.2     5.36    10.6    1    0.99912    1
+          52    1     42    0    1    0.32    4    237.4     78    65.3     5.54     0.4    1    0.99953    1
+          53    1    109    0    0    0.00    4    278.4     79    71.6     6.70     0.3    1    0.99970    1
+          54    1     31    0    1    2.25    5    316.3    125    88.6    14.54    14.6    1    1.00000    1
+
+                                                   The Jenner System               07:48 Friday, December 18, 2026    14
+
+                                                Obs    binned    churns
+
+                                                 1        1        28
+

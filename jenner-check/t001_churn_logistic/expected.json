@@ -1,0 +1,16 @@
+{
+  "_captured_at": "2026-12-18T07:48:29.738705Z",
+  "_captured_run_id": "r_d189ef5d7df543aa8c51e46c7f611a16",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.CHECK has 90 observations and 11 variables.",
+    "NOTE: The data set WORK.OUTREG has 54 observations and 13 variables.",
+    "NOTE: The data set WORK.VALIDATION has 36 observations and 11 variables.",
+    "NOTE: The data set WORK.OUTREG_FINAL has 54 observations and 14 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ]
+}
